@@ -5,7 +5,7 @@ using WorkItemTracker.Api.Services;
 namespace WorkItems.Api.Controllers;
 
 [ApiController]
-//[Route("[controller]")]
+//[Route("[controller]")] 
 [Route("api/projects")]
 public class ProjectsController : ControllerBase
 {
@@ -14,6 +14,15 @@ public class ProjectsController : ControllerBase
     public ProjectsController(IProjectService projectService)
     {
         _projectService = projectService;
+    }
+
+    [HttpPost()]
+    public IActionResult Create(CreateProjectRequest request)
+    {
+        Project project = _projectService.Add(request.Name);
+        // Location header: Get project with the new id, then print project body in the response body.
+        return CreatedAtAction(nameof(Get), new { id = project.Id }, project);
+
     }
 
     [HttpGet()]

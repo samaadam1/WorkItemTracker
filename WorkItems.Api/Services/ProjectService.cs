@@ -6,8 +6,20 @@ using WorkItems.Api.Data;
 public class ProjectService : IProjectService
 {
 
-    private readonly List<Project> _projects = SampleData.Projects;
+    //private readonly List<Project> _projects = SampleData.Projects;
+    private readonly List<Project> _projects = new();
 
+    public ProjectService()
+    {
+    }
+
+    public Project Add(String name)
+    {
+        int newId = _projects.Count + 1;
+        Project project = new Project(newId, name, DateTime.UtcNow);
+        _projects.Add(project);
+        return project;
+    }
 
     public IEnumerable<Project> GetAll()
     {
