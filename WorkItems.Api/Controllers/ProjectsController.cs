@@ -36,6 +36,17 @@ public class ProjectsController : ControllerBase
         return Ok(project);
     }
 
+    [HttpDelete("{id}")]
+    public IActionResult Delete(int id)
+    {
+        bool deleted = _projectService.DeleteProject(id);
+        if (!deleted)
+        {
+            return NotFound();
+        }
+        return NoContent();
+    }
+
     [HttpGet()]
     public IActionResult GetAll()
     {

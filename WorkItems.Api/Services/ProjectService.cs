@@ -8,6 +8,7 @@ public class ProjectService : IProjectService
 
     //private readonly List<Project> _projects = SampleData.Projects;
     private readonly List<Project> _projects = new();
+    private int _nextId = 1;
 
     public ProjectService()
     {
@@ -15,7 +16,7 @@ public class ProjectService : IProjectService
 
     public Project Add(String name)
     {
-        int newId = _projects.Count + 1;
+        int newId = _nextId++;
         Project project = new Project(newId, name, DateTime.UtcNow);
         _projects.Add(project);
         return project;
@@ -32,6 +33,17 @@ public class ProjectService : IProjectService
         _projects.Remove(project);
         _projects.Add(updatedProject);
         return updatedProject;
+    }
+
+    public bool DeleteProject(int id)
+    {
+        Project? project = FindById(id);
+        if (project == null)
+        {
+            return false;
+        }
+        _projects.Remove(project);
+        return true;
     }
 
     public IEnumerable<Project> GetAll()
