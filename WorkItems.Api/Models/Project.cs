@@ -7,7 +7,7 @@ public class Project
     public string Name { get; }
     public DateTime CreatedAt { get; }
 
-    public Project(int id, string name)
+    public Project(int id, string name, DateTime createdAt)
     {
         name = (name ?? "").Trim();
 
@@ -21,15 +21,15 @@ public class Project
             throw new DomainException($"Name must be at most {MaxNameLength} characters.");
         }
 
-        // Letters (from any language) and spaces only, so "1" or "###" is not a name.
-        if (!name.All(c => char.IsLetter(c) || c == ' '))
-        {
-            throw new DomainException("Name can only contain letters and spaces.");
-        }
+        // // Letters (from any language) and spaces only, so "1" or "###" is not a name.
+        // if (!name.All(c => char.IsLetter(c) || c == ' '))
+        // {
+        //     throw new DomainException("Name can only contain letters and spaces.");
+        // }
 
         Id = id;
         Name = name;
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = createdAt;
     }
 
 

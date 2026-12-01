@@ -6,4 +6,5 @@ public interface IProjectService
 {
     IEnumerable<Project> GetAll();
     Project? FindById(int id);
+    public Project Add(String name);
 }
