@@ -17,12 +17,23 @@ public class ProjectsController : ControllerBase
     }
 
     [HttpPost()]
-    public IActionResult Create(CreateProjectRequest request)
+    public IActionResult Create([FromBody] CreateProjectRequest request)
     {
         Project project = _projectService.Add(request.Name);
         // Location header: Get project with the new id, then print project body in the response body.
         return CreatedAtAction(nameof(Get), new { id = project.Id }, project);
 
+    }
+
+    [HttpPatch("{id}")]
+    public IActionResult Update(int id, [FromBody] CreateProjectRequest request)
+    {
+        Project? project = _projectService.UpdateProject(id, request.Name);
+        if (project == null)
+        {
+            return NotFound();
+        }
+        return Ok(project);
     }
 
     [HttpGet()]
