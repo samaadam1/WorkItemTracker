@@ -46,9 +46,48 @@ public class ProjectService : IProjectService
         return true;
     }
 
-    public IEnumerable<Project> GetAll()
+    public PagedResult<Project> GetAll(ProjectQuery? query)
     {
-        return _projects;
+        query ??= new ProjectQuery();
+
+        IEnumerable<Project> projects = _projects;
+        if (!string.IsNullOrWhiteSpace(query.Name))
+        {
+            projects = projects.Where(p => p.Name.Contains(query.Name, StringComparison.OrdinalIgnoreCase));
+        }
+        if (!string.IsNullOrWhiteSpace(query.SortBy))
+        {
+            projects = SortBy(projects, query.SortBy);
+        }
+
+        // Count after filtering but before paging, so the client can show "page 2 of 6".
+        int totalCount = projects.Count();
+
+        return new PagedResult<Project>
+        {
+            Items = GetPage(projects, query.Page, query.PageSize).ToList(),
+            Page = query.Page,
+            PageSize = query.PageSize,
+            TotalCount = totalCount
+        };
+    }
+
+    public IEnumerable<Project> GetPage(IEnumerable<Project> projects, int page, int pageSize)
+    {
+        var offset = (page - 1) * pageSize;
+        var limit = pageSize;
+
+        return projects.Skip(offset).Take(limit);
+    }
+    public IEnumerable<Project> SortBy(IEnumerable<Project> projects, string sortBy)
+    {
+        return sortBy.ToLower() switch
+        {
+            "name" => projects.OrderBy(p => p.Name),
+            "createdat" => projects.OrderBy(p => p.CreatedAt),
+            _ => projects
+        };
+
     }
 
     public Project? FindById(int id)
