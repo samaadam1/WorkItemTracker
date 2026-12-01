@@ -4,7 +4,6 @@ namespace WorkItemTracker.Api.Models;
 // The message is written for the user, so the console can print it as is.
 public class DomainException : Exception
 {
-    public DomainException(string message) : base(message)
-    {
+    public DomainException(string message) : base(message)    {
     }
 }

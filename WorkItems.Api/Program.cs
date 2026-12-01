@@ -6,12 +6,14 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// One error format everywhere: unhandled exceptions become 500 ProblemDetails
+builder.Services.AddProblemDetails();
+
 // Projects live in memory, so they're lost when the app restarts
 builder.Services.AddSingleton<IProjectService, ProjectService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -19,7 +21,7 @@ if (app.Environment.IsDevelopment())
 }
 
 // Request-Response Pipeline & Middleware
-app.UseExceptionHandler("/error");
+app.UseExceptionHandler();
 
 app.UseCors(builder =>
 {
