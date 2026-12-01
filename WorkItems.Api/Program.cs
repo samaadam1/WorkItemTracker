@@ -18,7 +18,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Request Pipeline & Middleware
+// Request-Response Pipeline & Middleware
 app.UseExceptionHandler("/error");
 
 app.UseCors(builder =>
