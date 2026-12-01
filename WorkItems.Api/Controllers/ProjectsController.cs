@@ -48,13 +48,13 @@ public class ProjectsController : ControllerBase
     }
 
     [HttpGet()]
-    public IActionResult GetAll()
+    public IActionResult GetAll([FromQuery] ProjectQuery query)
     {
         if (_projectService == null)
         {
             return NotFound();
         }
-        return Ok(_projectService.GetAll());
+        return Ok(_projectService.GetAll(query));
     }
 
     [HttpGet("{id}")]
