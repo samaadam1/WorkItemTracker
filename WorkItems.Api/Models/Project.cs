@@ -11,15 +11,15 @@ public class Project
     {
         name = (name ?? "").Trim();
 
-        if (name.Length == 0)
-        {
-            throw new DomainException("Name is required.");
-        }
+        // if (name.Length == 0)
+        // {
+        //     throw new DomainException("Name is required.");
+        // }
 
-        if (name.Length > MaxNameLength)
-        {
-            throw new DomainException($"Name must be at most {MaxNameLength} characters.");
-        }
+        // if (name.Length > MaxNameLength)
+        // {
+        //     throw new DomainException($"Name must be at most {MaxNameLength} characters.");
+        // }
 
         // // Letters (from any language) and spaces only, so "1" or "###" is not a name.
         // if (!name.All(c => char.IsLetter(c) || c == ' '))

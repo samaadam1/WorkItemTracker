@@ -27,7 +27,7 @@ public class ProjectService : IProjectService
         Project? project = FindById(id);
         if (project == null)
         {
-            throw new DomainException($"Project with id {id} not found.");
+            return null;
         }
         Project updatedProject = new Project(project.Id, name, project.CreatedAt);
         _projects.Remove(project);
