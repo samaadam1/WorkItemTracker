@@ -6,8 +6,8 @@ using WorkItems.Api.Data;
 public class ProjectService : IProjectService
 {
 
-    //private readonly List<Project> _projects = SampleData.Projects;
-    private readonly List<Project> _projects = new();
+
+    private readonly Dictionary<int, Project> _projects = new();
     private int _nextId = 1;
 
     public ProjectService()
@@ -18,7 +18,7 @@ public class ProjectService : IProjectService
     {
         int newId = _nextId++;
         Project project = new Project(newId, name, DateTime.UtcNow);
-        _projects.Add(project);
+        _projects[newId] = project;
         return project;
     }
 
@@ -30,8 +30,7 @@ public class ProjectService : IProjectService
             return null;
         }
         Project updatedProject = new Project(project.Id, name, project.CreatedAt);
-        _projects.Remove(project);
-        _projects.Add(updatedProject);
+        _projects[id] = updatedProject;
         return updatedProject;
     }
 
@@ -42,15 +41,14 @@ public class ProjectService : IProjectService
         {
             return false;
         }
-        _projects.Remove(project);
+        _projects.Remove(id);
         return true;
     }
 
-    public PagedResult<Project> GetAll(ProjectQuery? query)
+    public PagedResult<Project> GetAll(ProjectQuery query)
     {
-        query ??= new ProjectQuery();
+        IEnumerable<Project> projects = _projects.Values;
 
-        IEnumerable<Project> projects = _projects;
         if (!string.IsNullOrWhiteSpace(query.Name))
         {
             projects = projects.Where(p => p.Name.Contains(query.Name, StringComparison.OrdinalIgnoreCase));
@@ -62,10 +60,11 @@ public class ProjectService : IProjectService
 
         // Count after filtering but before paging, so the client can show "page 2 of 6".
         int totalCount = projects.Count();
+        List<Project> pagedProjects = GetPage(projects, query.Page, query.PageSize).ToList();
 
         return new PagedResult<Project>
         {
-            Items = GetPage(projects, query.Page, query.PageSize).ToList(),
+            Items = pagedProjects,
             Page = query.Page,
             PageSize = query.PageSize,
             TotalCount = totalCount
@@ -92,11 +91,7 @@ public class ProjectService : IProjectService
 
     public Project? FindById(int id)
     {
-        if (_projects.FirstOrDefault(p => (p.Id == id)) is Project project)
-        {
-            return project;
-        }
-        return null;
+        return _projects.GetValueOrDefault(id);
     }
 
 

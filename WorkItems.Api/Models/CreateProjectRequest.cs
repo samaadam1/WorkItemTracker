@@ -5,6 +5,7 @@ namespace WorkItemTracker.Api.Models;
 
 public class CreateProjectRequest
 {
+    // data annotation, validation attributes
     [Required]
     [DefaultValue("My Project")]
     [StringLength(Project.MaxNameLength)]

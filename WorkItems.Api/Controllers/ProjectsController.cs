@@ -16,6 +16,7 @@ public class ProjectsController : ControllerBase
         _projectService = projectService;
     }
 
+    // HTTP method attribute for routing
     [HttpPost()]
     public IActionResult Create([FromBody] CreateProjectRequest request)
     {
