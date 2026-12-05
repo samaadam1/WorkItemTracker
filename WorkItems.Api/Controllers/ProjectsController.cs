@@ -26,7 +26,7 @@ public class ProjectsController : ControllerBase
 
     }
 
-    [HttpPatch("{id}")]
+    [HttpPut("{id}")]
     public IActionResult Update(int id, [FromBody] CreateProjectRequest request)
     {
         Project? project = _projectService.UpdateProject(id, request.Name);
@@ -51,10 +51,6 @@ public class ProjectsController : ControllerBase
     [HttpGet()]
     public IActionResult GetAll([FromQuery] ProjectQuery query)
     {
-        if (_projectService == null)
-        {
-            return NotFound();
-        }
         return Ok(_projectService.GetAll(query));
     }
 
